@@ -1,0 +1,92 @@
+experiment:
+  name: week4_corruption_suite
+  week: 4
+  track: robustness
+dataset:
+  name: HAM10000
+  split: test
+  split_ratio: 70/15/15
+  split_level: lesion
+  num_classes: 7
+  class_names:
+  - akiec
+  - bcc
+  - bkl
+  - df
+  - mel
+  - nv
+  - vasc
+corruptions:
+  types:
+  - gaussian_blur
+  - gaussian_noise
+  - brightness
+  - contrast
+  - jpeg
+  - rotation
+  - occlusion
+  severities:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  params:
+    gaussian_blur:
+      sigma_values:
+      - 0.5
+      - 1.5
+      - 3.0
+      - 5.0
+      - 8.0
+    gaussian_noise:
+      std_values:
+      - 0.03
+      - 0.08
+      - 0.15
+      - 0.25
+      - 0.4
+    brightness:
+      limits:
+      - 0.05
+      - 0.12
+      - 0.22
+      - 0.32
+      - 0.45
+      direction: always_darken
+    contrast:
+      limits:
+      - 0.05
+      - 0.1
+      - 0.2
+      - 0.3
+      - 0.4
+      direction: always_reduce
+    jpeg:
+      qualities:
+      - 70
+      - 50
+      - 30
+      - 15
+      - 5
+    rotation:
+      degrees:
+      - 5
+      - 10
+      - 20
+      - 30
+      - 45
+    occlusion:
+      hole_sizes:
+      - 16
+      - 24
+      - 32
+      - 48
+      - 64
+  albumentations_api: "2.x (uses sigma_limit, std_range, quality_range, num_holes_range\
+    \ \u2014 not the deprecated var_limit/quality_lower/max_holes kwargs)"
+outputs:
+  corruption_grid: week4_corruption_grid.png
+  per_class_grid: week4_per_class_sample_grid.png
+status: corruption suite built and visually sanity-checked; no model evaluation yet
+  (Week 5)
